@@ -13,33 +13,23 @@ import java.awt.*;
  * @author ASUS
  */
 public class PanelBuku extends javax.swing.JPanel {
+// Dibuat sebelum initComponents() karena dipakai sebagai model JTable
 private final BukuTableModel model = new BukuTableModel();
-    /**
-     * Creates new form PanelBuku
-     */
-    public PanelBuku() {
-        initComponents();
 
-        cariField.putClientProperty(
-            "JTextField.placeholderText",
-            "Kode, judul, atau penulis"
-        );
-
-        bukuTable.setSelectionMode(
-            ListSelectionModel.SINGLE_SELECTION
-        );
-
-        bukuTable.getColumnModel()
-            .getColumn(1).setPreferredWidth(260);
-
-        bukuTable.getColumnModel()
-            .getColumn(2).setPreferredWidth(160);
-
-        bukuTable.getSelectionModel()
-            .addListSelectionListener(e -> perbaruiTombol());
-
-        perbaruiTombol();
-    }
+/** Membuat panel baru. */
+public PanelBuku() {
+    initComponents();
+    
+    // Kode tambahan yang tidak tersedia di jendela Properties
+    cariField.putClientProperty("JTextField.placeholderText", "Kode, judul, atau penulis");
+    bukuTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    bukuTable.getColumnModel().getColumn(1).setPreferredWidth(260);
+    bukuTable.getColumnModel().getColumn(2).setPreferredWidth(160);
+    
+    // Tombol Ubah dan Hapus hanya aktif jika ada baris yang dipilih
+    bukuTable.getSelectionModel().addListSelectionListener(e -> perbaruiTombol());
+    perbaruiTombol();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -67,7 +57,7 @@ private final BukuTableModel model = new BukuTableModel();
 
         atasPanel.setLayout(new java.awt.BorderLayout(0, 8));
 
-        tombolPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 0));
+        tombolPanel.setLayout(new java.awt.FlowLayout(0, 8, 0));
 
         tambahButton.setText("Tambah");
         tombolPanel.add(tambahButton);
@@ -78,7 +68,7 @@ private final BukuTableModel model = new BukuTableModel();
         hapusButton.setText("Hapus");
         tombolPanel.add(hapusButton);
 
-        cariPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 8, 0));
+        cariPanel.setLayout(new java.awt.FlowLayout(2, 8, 0));
 
         cariField.setColumns(18);
         cariPanel.add(cariField);
@@ -103,17 +93,18 @@ private final BukuTableModel model = new BukuTableModel();
         add(tabelScroll, java.awt.BorderLayout.CENTER);
 
         statusLabel.setText("Menampilkan 0 buku");
-        add(statusLabel, java.awt.BorderLayout.PAGE_END);
+        add(statusLabel, java.awt.BorderLayout.SOUTH);
     }// </editor-fold>//GEN-END:initComponents
 
     private void bukuTableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_bukuTableMouseClicked
+        // Klik dua kali pada baris sama dengan menekan tombol Ubah
         if (evt.getClickCount() == 2
                 && bukuTable.getSelectedRow() >= 0) {
             ubahButton.doClick();
         }
     }//GEN-LAST:event_bukuTableMouseClicked
-
     
+    // Listener tombol dipasang oleh controller melalui getter berikut
     public JButton getTambahButton() {
         return tambahButton;
     }
@@ -140,25 +131,19 @@ private final BukuTableModel model = new BukuTableModel();
 
     public void tampilkanData(List<Buku> data) {
         model.setData(data);
-        statusLabel.setText(
-            "Menampilkan " + data.size() + " buku"
-        );
+        statusLabel.setText("Menampilkan " + data.size() + " buku");
         perbaruiTombol();
     }
 
+    /** Buku pada baris yang dipilih, atau null jika belum ada yang dipilih. */
     public Buku getBukuTerpilih() {
         int baris = bukuTable.getSelectedRow();
-
-        return baris < 0 ? null :
-            model.get(bukuTable.convertRowIndexToModel(baris));
+        return baris < 0 ? null : model.get(bukuTable.convertRowIndexToModel(baris));
     }
-
+    
+    /** Membuka form buku. Mengembalikan null jika pengguna membatalkan. */
     public Buku tampilkanDialog(String judul, Buku awal) {
-        return new DialogBuku(
-            SwingUtilities.getWindowAncestor(this),
-            judul,
-            awal
-        ).tampilkan();
+        return new DialogBuku(SwingUtilities.getWindowAncestor(this), judul, awal).tampilkan();
     }
 
     public void tampilkanInfo(String pesan) {
@@ -166,23 +151,17 @@ private final BukuTableModel model = new BukuTableModel();
     }
 
     public void tampilkanKesalahan(String pesan) {
-        JOptionPane.showMessageDialog(
-            this, pesan, "Tidak Dapat Diproses",
-            JOptionPane.ERROR_MESSAGE
-        );
+        JOptionPane.showMessageDialog(this, pesan, "Tidak Dapat Diproses",
+                JOptionPane.ERROR_MESSAGE);
     }
 
     public boolean konfirmasi(String pertanyaan) {
-        return JOptionPane.showConfirmDialog(
-            this, pertanyaan, "Konfirmasi",
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.WARNING_MESSAGE
-        ) == JOptionPane.YES_OPTION;
+        return JOptionPane.showConfirmDialog(this, pertanyaan, "Konfirmasi",
+                JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE) == JOptionPane.YES_OPTION;
     }
 
     private void perbaruiTombol() {
         boolean adaPilihan = bukuTable.getSelectedRow() >= 0;
-
         ubahButton.setEnabled(adaPilihan);
         hapusButton.setEnabled(adaPilihan);
     }

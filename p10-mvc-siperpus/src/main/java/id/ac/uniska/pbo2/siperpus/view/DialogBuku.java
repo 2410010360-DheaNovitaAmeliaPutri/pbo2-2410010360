@@ -54,41 +54,30 @@ public class DialogBuku extends javax.swing.JDialog {
     private void initComponents() {
 
         formPanel = new javax.swing.JPanel();
-        isianPanel = new javax.swing.JPanel();
-        kodeField = new javax.swing.JTextField();
-        judulField = new javax.swing.JTextField();
-        penulisField = new javax.swing.JTextField();
-        tahunField = new javax.swing.JTextField();
-        stokSpinner = new javax.swing.JSpinner();
         labelPanel = new javax.swing.JPanel();
         kodeLabel = new javax.swing.JLabel();
         judulLabel = new javax.swing.JLabel();
         penulisLabel = new javax.swing.JLabel();
         tahunTerbitLabel = new javax.swing.JLabel();
         stokLabel = new javax.swing.JLabel();
+        isianPanel = new javax.swing.JPanel();
+        kodeField = new javax.swing.JTextField();
+        judulField = new javax.swing.JTextField();
+        penulisField = new javax.swing.JTextField();
+        tahunField = new javax.swing.JTextField();
+        stokSpinner = new javax.swing.JSpinner();
         bawahPanel = new javax.swing.JPanel();
         pesanLabel = new javax.swing.JLabel();
-        jPanel1 = new javax.swing.JPanel();
+        tombolPanel = new javax.swing.JPanel();
         batalButton = new javax.swing.JButton();
         simpanButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("Form Buku");
         setResizable(false);
+        getContentPane().setLayout(new java.awt.BorderLayout());
 
         formPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 8, 16));
         formPanel.setLayout(new java.awt.BorderLayout(12, 0));
-
-        isianPanel.setLayout(new java.awt.GridLayout(0, 1, 0, 8));
-        isianPanel.add(kodeField);
-        isianPanel.add(judulField);
-        isianPanel.add(penulisField);
-        isianPanel.add(tahunField);
-
-        stokSpinner.setModel(new javax.swing.SpinnerNumberModel(1, 0, 999, 1));
-        isianPanel.add(stokSpinner);
-
-        formPanel.add(isianPanel, java.awt.BorderLayout.CENTER);
 
         labelPanel.setLayout(new java.awt.GridLayout(0, 1, 0, 8));
 
@@ -114,25 +103,38 @@ public class DialogBuku extends javax.swing.JDialog {
 
         formPanel.add(labelPanel, java.awt.BorderLayout.WEST);
 
+        isianPanel.setLayout(new java.awt.GridLayout(0, 1, 0, 8));
+
+        kodeField.setColumns(22);
+        isianPanel.add(kodeField);
+        isianPanel.add(judulField);
+        isianPanel.add(penulisField);
+        isianPanel.add(tahunField);
+
+        stokSpinner.setModel(new javax.swing.SpinnerNumberModel(1, 0, 999, 1));
+        isianPanel.add(stokSpinner);
+
+        formPanel.add(isianPanel, java.awt.BorderLayout.CENTER);
+
         getContentPane().add(formPanel, java.awt.BorderLayout.PAGE_START);
 
         bawahPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 16, 16, 16));
-        bawahPanel.setLayout(new java.awt.BorderLayout(8, 0));
+        bawahPanel.setLayout(new java.awt.BorderLayout(8, 8));
 
         pesanLabel.setText(" ");
         bawahPanel.add(pesanLabel, java.awt.BorderLayout.CENTER);
 
-        jPanel1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 8, 0));
+        tombolPanel.setLayout(new java.awt.FlowLayout(2, 8, 0));
 
         batalButton.setText("Batal");
         batalButton.addActionListener(this::batalButtonActionPerformed);
-        jPanel1.add(batalButton);
+        tombolPanel.add(batalButton);
 
         simpanButton.setText("Simpan");
         simpanButton.addActionListener(this::simpanButtonActionPerformed);
-        jPanel1.add(simpanButton);
+        tombolPanel.add(simpanButton);
 
-        bawahPanel.add(jPanel1, java.awt.BorderLayout.LINE_END);
+        bawahPanel.add(tombolPanel, java.awt.BorderLayout.SOUTH);
 
         getContentPane().add(bawahPanel, java.awt.BorderLayout.PAGE_END);
 
@@ -148,7 +150,6 @@ public class DialogBuku extends javax.swing.JDialog {
     }//GEN-LAST:event_simpanButtonActionPerformed
     
     private void simpan() {
-
         String kode = kodeField.getText().trim().toUpperCase();
         String judul = judulField.getText().trim();
         String penulis = penulisField.getText().trim();
@@ -203,7 +204,6 @@ public class DialogBuku extends javax.swing.JDialog {
     private javax.swing.JPanel bawahPanel;
     private javax.swing.JPanel formPanel;
     private javax.swing.JPanel isianPanel;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JTextField judulField;
     private javax.swing.JLabel judulLabel;
     private javax.swing.JTextField kodeField;
@@ -217,5 +217,6 @@ public class DialogBuku extends javax.swing.JDialog {
     private javax.swing.JSpinner stokSpinner;
     private javax.swing.JTextField tahunField;
     private javax.swing.JLabel tahunTerbitLabel;
+    private javax.swing.JPanel tombolPanel;
     // End of variables declaration//GEN-END:variables
 }
