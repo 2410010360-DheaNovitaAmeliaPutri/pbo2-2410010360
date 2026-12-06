@@ -2,7 +2,7 @@
 
 ### Tangkapan Layar Keluaran 
 
-![Keluaran CrudAnggotaKonsol](tangkapan%20layar/keluaran_CrudAnggotaKonsol.png)
+![Keluaran CrudAnggotaKonsol](tangkapan%20layar/Hasil_Keluaran_CrudAnggotaKonsol.png)
 
 ### Jawaban Eksperimen
 
