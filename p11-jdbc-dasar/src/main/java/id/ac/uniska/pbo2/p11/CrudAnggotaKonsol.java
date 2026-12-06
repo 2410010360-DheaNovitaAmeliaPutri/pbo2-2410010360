@@ -10,10 +10,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-/**
- *
- * @author L O Q
- */
 public class CrudAnggotaKonsol {
     private static final String NPM_UJI = "2410099999";
 
@@ -30,8 +26,8 @@ public class CrudAnggotaKonsol {
         tampilkanSemua();
 
         // Percobaan menghapus anggota yang sudah punya data peminjaman.
-        // Aktifkan baris di bawah untuk mencoba, amati pesan kesalahannya, lalu nonaktifkan lagi.
-        // cobaHapusAnggotaBerelasi();
+        // Penghapusan akan ditolak MySQL, jadi data anggota tidak berubah.
+        cobaHapusAnggotaBerelasi();
     }
 
     /** CREATE: menyimpan anggota baru dan mengembalikan id yang dibuat MySQL. */
@@ -111,10 +107,11 @@ public class CrudAnggotaKonsol {
      * MySQL menolaknya karena constraint foreign key fk_peminjaman_anggota.
      */
     static void cobaHapusAnggotaBerelasi() {
+        System.out.println("\nMencoba menghapus anggota 2410010001 (masih punya data peminjaman):");
         try {
             hapusNpm("2410010001");
         } catch (SQLException e) {
-            System.out.println("\nPenghapusan ditolak: " + e.getMessage());
+            System.out.println("Penghapusan ditolak: " + e.getMessage());
         }
     }
 }
