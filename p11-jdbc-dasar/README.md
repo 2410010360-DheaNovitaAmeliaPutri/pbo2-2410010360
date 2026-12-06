@@ -1,3 +1,11 @@
+## PBO2 Pertemuan 11
+
+### Tangkapan Layar Keluaran 
+
+![Keluaran CrudAnggotaKonsol](tangkapan%20layar/keluaran_CrudAnggotaKonsol.png)
+
+### Jawaban Eksperimen
+
 1\. Ketika MySQL dihentikan melalui Laragon, program tidak dapat terhubung ke database. Akibatnya, muncul pesan kesalahan koneksi (connection refused atau communications link failure) karena server MySQL tidak aktif.
 
 2\. Exception yang terjadi adalah IllegalStateException dengan pesan bahwa file config.properties tidak ditemukan. Kesalahan berasal dari method bacaKonfigurasi() pada class KoneksiDatabase, karena program mencari file dengan nama tersebut.
