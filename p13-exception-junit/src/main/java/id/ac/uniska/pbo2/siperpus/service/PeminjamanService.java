@@ -93,4 +93,39 @@ public class PeminjamanService {
         long hariTerlambat = ChronoUnit.DAYS.between(jatuhTempo, tanggalKembali);
         return Math.max(0, hariTerlambat) * DENDA_PER_HARI;
     }
+     /**
+     * Memperpanjang peminjaman selama LAMA_PINJAM_HARI hari dari jatuh tempo saat ini.
+     * Aturan: hanya satu kali, tidak boleh jika sudah terlambat atau sudah dikembalikan.
+     */
+    public Peminjaman perpanjang(int peminjamanId, LocalDate tanggal)
+            throws AturanPeminjamanException {
+        Peminjaman peminjaman = peminjamanDao.cariId(peminjamanId);
+        if (peminjaman == null) {
+            throw new AturanPeminjamanException("Data peminjaman tidak ditemukan.");
+        }
+        if (peminjaman.sudahKembali()) {
+            throw new AturanPeminjamanException(
+                    "Buku pada peminjaman ini sudah dikembalikan, sehingga tidak dapat diperpanjang.");
+        }
+        if (tanggal.isAfter(peminjaman.jatuhTempo())) {
+            throw new AturanPeminjamanException(
+                    "Peminjaman sudah melewati jatuh tempo (" + peminjaman.jatuhTempo()
+                    + ") dan tidak dapat diperpanjang. Silakan kembalikan buku terlebih dahulu.");
+        }
+        // Sudah pernah diperpanjang jika selisih tanggal pinjam dan jatuh tempo > 7 hari.
+        long lamaPinjam = ChronoUnit.DAYS.between(peminjaman.tanggalPinjam(),
+                peminjaman.jatuhTempo());
+        if (lamaPinjam > LAMA_PINJAM_HARI) {
+            throw new AturanPeminjamanException(
+                    "Peminjaman ini sudah pernah diperpanjang. Perpanjangan hanya boleh satu kali.");
+        }
+        Peminjaman diperpanjang = new Peminjaman(peminjaman.id(), peminjaman.anggotaId(),
+                peminjaman.bukuId(), peminjaman.tanggalPinjam(),
+                peminjaman.jatuhTempo().plusDays(LAMA_PINJAM_HARI),
+                peminjaman.tanggalKembali(), peminjaman.denda());
+        peminjamanDao.ubah(diperpanjang);
+        LOG.info(() -> "Peminjaman " + peminjamanId + " diperpanjang sampai "
+                + diperpanjang.jatuhTempo());
+        return diperpanjang;
+    }
 }
