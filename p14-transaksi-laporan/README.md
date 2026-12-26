@@ -1,5 +1,9 @@
 # Pertemuan 14: Transaksi, Laporan, dan Uji Kegunaan
 
+## Tangkapan Layar Panel Test Results
+
+![Panel Test Result - menampilkan 39 test lulus](tangkapan%20layar/Test%20Results.png)
+
 ## Jawaban Eksperimen Praktikum 6
 
 1\. Setelah IS NULL diubah menjadi = NULL dan aplikasi dijalankan, tabel
